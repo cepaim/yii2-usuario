@@ -82,15 +82,24 @@ class MailService implements ServiceInterface
      */
     public function run()
     {
+        // In development, all emails go to the test recipient configured in the
+        // application (params['develEmailTo'], falling back to params['develEmail']),
+        // if it is set.
+        $to = $this->to;
+        $develEmail = Yii::$app->params['develEmailTo'] ?? (Yii::$app->params['develEmail'] ?? null);
+        if (YII_ENV_DEV && !empty($develEmail)) {
+            $to = $develEmail;
+        }
+
         $result = $this->mailer
             ->compose(['html' => $this->view, 'text' => "text/{$this->view}"], $this->params)
             ->setFrom($this->from)
-            ->setTo($this->to)
+            ->setTo($to)
             ->setSubject($this->subject)
             ->send();
 
         if (!$result) {
-            Yii::error("Email sending failed to '{$this->to}'.", 'mailer');
+            Yii::error("Email sending failed to '{$to}'.", 'mailer');
         }
         return $result;
     }
