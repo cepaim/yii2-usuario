@@ -11,6 +11,7 @@
 
 namespace Da\User\Form;
 
+use Da\User\Helper\LoginLockout;
 use Da\User\Helper\SecurityHelper;
 use Da\User\Model\User;
 use Da\User\Query\UserQuery;
@@ -95,6 +96,15 @@ class LoginForm extends Model
                 'on' => '2fa'
             ],
             'loginTrim' => ['login', 'trim'],
+            'lockout' => [
+                'login',
+                function ($attribute) {
+                    if (LoginLockout::bloqueado($this->login, $this->getModule())) {
+                        $this->addError($attribute, Yii::t('usuario',
+                            'Account temporarily locked after too many failed attempts. Please try again later.'));
+                    }
+                },
+            ],
             'twoFactorAuthenticationCodeTrim' => ['twoFactorAuthenticationCode', 'trim'],
             'passwordValidate' => [
                 'password',
@@ -153,10 +163,18 @@ class LoginForm extends Model
      */
     public function login()
     {
+        $module = $this->getModule();
         if ($this->validate()) {
-            $duration = $this->rememberMe ? $this->module->rememberLoginLifespan : 0;
+            LoginLockout::limpiar($this->login);
+            $duration = $this->rememberMe ? $module->rememberLoginLifespan : 0;
 
             return Yii::$app->getUser()->login($this->user, $duration);
+        }
+
+        // Only count the failure when it was a credential failure (there is an error on
+        // 'password') and the account was not already locked, so the window is not extended.
+        if ($this->hasErrors('password') && !LoginLockout::bloqueado($this->login, $module)) {
+            LoginLockout::registrarFallo($this->login, $module);
         }
 
         return false;

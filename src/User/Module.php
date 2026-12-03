@@ -199,6 +199,18 @@ class Module extends BaseModule
      */
     public $blowfishCost = 10;
     /**
+     * @var int Maximum number of failed login attempts (per account) within the
+     *          window before the access is temporarily locked. See LoginLockout.
+     */
+    public $maxLoginAttempts = 3;
+    /**
+     * @var int Duration in seconds of the temporary lock after failed attempts, which
+     *          is also the failure counting window (automatic lock: it is released when
+     *          the window expires). Defaults to 900 (15 min). Requires a 'cache'
+     *          component; without cache (e.g. in dev) no lock is applied.
+     */
+    public $loginLockoutDuration = 900;
+    /**
      * @var string Web controller namespace
      */
     public $controllerNamespace = 'Da\User\Controller';
