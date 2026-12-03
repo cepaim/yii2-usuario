@@ -13,6 +13,7 @@ namespace Da\User\Form;
 
 use Da\User\Query\UserQuery;
 use Da\User\Traits\ContainerAwareTrait;
+use Da\User\Validator\PasswordRequirementsValidator;
 use Yii;
 use yii\base\Model;
 
@@ -79,6 +80,7 @@ class RecoveryForm extends Model
             'emailPattern' => ['email', 'email'],
             'passwordRequired' => ['password', 'required'],
             'passwordLength' => ['password', 'string', 'max' => 72, 'min' => 6],
+            'passwordRequirements' => ['password', PasswordRequirementsValidator::class, 'skipOnEmpty' => true],
         ];
     }
 }

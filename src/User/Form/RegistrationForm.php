@@ -14,6 +14,7 @@ namespace Da\User\Form;
 use Da\User\Model\User;
 use Da\User\Traits\ContainerAwareTrait;
 use Da\User\Traits\ModuleAwareTrait;
+use Da\User\Validator\PasswordRequirementsValidator;
 use Yii;
 use yii\base\Model;
 
@@ -74,6 +75,7 @@ class RegistrationForm extends Model
             // password rules
             'passwordRequired' => ['password', 'required', 'skipOnEmpty' => $this->module->generatePasswords],
             'passwordLength' => ['password', 'string', 'min' => 6, 'max' => 72],
+            'passwordRequirements' => ['password', PasswordRequirementsValidator::class, 'skipOnEmpty' => true],
             'gdprType' => ['gdpr_consent', 'boolean'],
             'gdprDefault' => ['gdpr_consent', 'default', 'value' => 0, 'skipOnEmpty' => false],
             'gdprRequired' => ['gdpr_consent',

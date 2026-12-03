@@ -260,20 +260,27 @@ class Module extends BaseModule
      */
     public $disableIpLogging = false;
     /**
-     * @var array Minimum requirements when a new password is automatically generated.
+     * @var array Password policy, used both when a new password is automatically
+     *            generated (@see \Da\User\Helper\SecurityHelper::generatePassword())
+     *            and to validate passwords typed in by the user
+     *            (@see \Da\User\Validator\PasswordRequirementsValidator).
      *            Array structure: `requirement => minimum number characters`.
      *
      * Possible array keys:
      *  - lower: minimum number of lowercase characters;
      *  - upper: minimum number of uppercase characters;
      *  - digit: minimum number of digits;
-     *  - special: minimum number of special characters;
-     *  - min: minimum number of characters (= minimum length).
+     *  - special: minimum number of special (non-alphanumeric) characters;
+     *  - min: minimum number of characters (= minimum length);
+     *  - max_consecutive: maximum number of consecutive identical characters
+     *    allowed (0 or omitted = no limit); only enforced when typed by the user,
+     *    not used by the random password generator.
      */
     public $minPasswordRequirements = [
         'lower' => 1,
         'digit' => 1,
         'upper' => 1,
+        'special' => 1,
     ];
     /**
      * @var boolean Whether to enable REST APIs.

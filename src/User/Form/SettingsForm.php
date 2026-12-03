@@ -16,6 +16,7 @@ use Da\User\Helper\SecurityHelper;
 use Da\User\Model\User;
 use Da\User\Traits\ContainerAwareTrait;
 use Da\User\Traits\ModuleAwareTrait;
+use Da\User\Validator\PasswordRequirementsValidator;
 use Yii;
 use yii\base\InvalidConfigException;
 use yii\base\InvalidParamException;
@@ -95,6 +96,7 @@ class SettingsForm extends Model
                 'targetClass' => $this->getClassMap()->get(User::class),
             ],
             'newPasswordLength' => ['new_password', 'string', 'max' => 72, 'min' => 6],
+            'newPasswordRequirements' => ['new_password', PasswordRequirementsValidator::class, 'skipOnEmpty' => true],
             'currentPasswordRequired' => ['current_password', 'required'],
             'currentPasswordValidate' => [
                 'current_password',

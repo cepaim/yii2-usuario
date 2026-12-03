@@ -15,6 +15,7 @@ use Da\User\Helper\SecurityHelper;
 use Da\User\Query\UserQuery;
 use Da\User\Traits\ContainerAwareTrait;
 use Da\User\Traits\ModuleAwareTrait;
+use Da\User\Validator\PasswordRequirementsValidator;
 use Yii;
 use yii\base\Exception;
 use yii\base\InvalidConfigException;
@@ -256,6 +257,7 @@ class User extends ActiveRecord implements IdentityInterface
             'passwordTrim' => ['password', 'trim'],
             'passwordRequired' => ['password', 'required', 'on' => ['register']],
             'passwordLength' => ['password', 'string', 'min' => 6, 'max' => 72, 'on' => ['register', 'create']],
+            'passwordRequirements' => ['password', PasswordRequirementsValidator::class, 'skipOnEmpty' => true, 'on' => ['register', 'create']],
 
             // two factor auth rules
             'twoFactorSecretTrim' => ['auth_tf_key', 'trim'],
