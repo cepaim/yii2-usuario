@@ -17,6 +17,13 @@
  * NOTE: this file must be saved in UTF-8 encoding.
  */
 return [
+    'Password must be at least {min} characters long' => 'La contraseña debe tener al menos {min} caracteres',
+    'Password must contain at least {n} digit(s)' => 'La contraseña debe contener al menos {n} dígito(s)',
+    'Password must contain at least {n} lowercase letter(s)' => 'La contraseña debe contener al menos {n} minúscula(s)',
+    'Password must contain at least {n} uppercase letter(s)' => 'La contraseña debe contener al menos {n} mayúscula(s)',
+    'Password must contain at least {n} special character(s)' => 'La contraseña debe contener al menos {n} carácter(es) especial(es)',
+    'Password must not contain more than {n} consecutive identical characters' => 'La contraseña no debe contener más de {n} caracteres idénticos consecutivos',
+
     '(not set)' => '(sin establecer)',
     'A confirmation message has been sent to your new email address' => 'Se ha enviado un mensaje de confirmación a su nueva dirección de correo electrónico',
     'A message has been sent to your email address. It contains a confirmation link that you must click to complete registration.' => 'Se ha enviado un mensaje a su dirección de correo electrónico. Contiene un enlace de confirmación que tiene que seguir para completar el registro.',
@@ -29,7 +36,7 @@ return [
     'Account details have been updated' => 'Se han actualizado los detalles de la cuenta',
     'Account settings' => 'Configuración de la cuenta',
     'Already registered? Sign in!' => '¿Ya está registrado? ¡Inicie sesión!',
-    'An email with instructions to create a new password has been sent to {email} if it is associated with an {appName} account. Your existing password has not been changed.' => 'Se ha enviado un correo electrónico con instrucciones para crear una nueva contraseña a {email} si está asociado con la cuenta {appName}. Su contraseña actual no ha sido modificada.',
+    'An email with instructions to create a new password has been sent to {email} if it is associated with an {appName} account. Your existing password has not been changed.' => 'Se ha enviado un correo electrónico con instrucciones para crear una nueva contraseña a {email}. Su contraseña actual no ha sido modificada.',
     'An error occurred processing your request' => 'Se ha producido un error al procesar su solicitud',
     'Are you sure you want to block this user?' => '¿Seguro que desea bloquear a este usuario?',
     'Are you sure you want to confirm this user?' => '¿Seguro que desea confirmar a este usuario?',
