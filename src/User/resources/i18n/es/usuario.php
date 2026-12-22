@@ -180,7 +180,7 @@ return [
     'Request new confirmation message' => 'Solicite un nuevo mensaje de confirmación',
     'Required "key" cannot be empty.' => 'El atributo "key" es obligatorio.',
     'Required "secret" cannot be empty.' => 'El atributo "secret" no puede estar vacío.',
-    'Reset your password' => 'Restablecer contraseña',
+    'Reset your password' => 'Restablece tu contraseña',
     'Role "{0}" not found. Creating it.' => 'Rol «{0}» no encontrado. Creándolo.',
     'Roles' => 'Roles',
     'Rule' => 'Regla',
